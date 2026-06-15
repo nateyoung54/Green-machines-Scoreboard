@@ -1,0 +1,364 @@
+:root {
+  color-scheme: light;
+  --ink: #181818;
+  --muted: #5f5a52;
+  --panel: #f5f2eb;
+  --paper: #ffffff;
+  --line: #c7c1b7;
+
+  --green: #16a34a;
+  --green-dark: #08612d;
+  --green-line: #0c7a39;
+
+  --opp: #b07d12;
+  --opp-dark: #7a5408;
+  --opp-soft: #e0a92e;
+
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e7e2d8;
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ===================== Screen control bar ===================== */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding: 0.9rem 1.4rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.control-group > label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.control-actions {
+  margin-left: auto;
+  align-items: flex-end;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.count-row,
+.button-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls input {
+  min-height: 2.5rem;
+  border: 1px solid #9f988e;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.controls input[type="number"] {
+  width: 5.5rem;
+}
+
+.controls input:focus {
+  outline: 3px solid rgba(22, 163, 74, 0.25);
+  border-color: var(--green);
+}
+
+.controls button {
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.controls button.primary {
+  background: var(--green);
+  color: #fff;
+}
+.controls button.primary:hover {
+  background: #12813d;
+}
+
+.controls button.ghost {
+  background: var(--paper);
+  border-color: #9f988e;
+  color: var(--ink);
+}
+.controls button.ghost:hover {
+  background: #efece4;
+}
+
+/* ===================== Printable sheet ===================== */
+
+.sheet {
+  width: min(100%, 1180px);
+  margin: 1.25rem auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 18px 45px rgba(38, 33, 25, 0.14);
+  padding: 1.4rem 1.6rem 1.1rem;
+}
+
+.sheet-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0.1rem 0 0.15rem;
+  font-size: 2.9rem;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.week-line {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kpi-readout {
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.kpi-number {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.kpi-number .running {
+  font-size: 4.6rem;
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--green-dark);
+}
+
+.kpi-number .of {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.kpi-label {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.kpi-percent {
+  margin: 0.1rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 4px;
+  border: 1.5px solid;
+}
+
+.swatch-green {
+  background: var(--green);
+  border-color: var(--green-line);
+}
+
+.swatch-opp {
+  background: var(--opp-soft);
+  border-color: var(--opp);
+}
+
+/* progress bar */
+.progress-strip {
+  height: 0.7rem;
+  margin: 0.9rem 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #e4dfd5;
+}
+
+.progress-strip span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--green);
+  transition: width 260ms ease;
+}
+
+/* ===================== Map canvas (flood fill) ===================== */
+
+.map-frame {
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+#mapCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+/* ===================== Footer ===================== */
+
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ===================== Print ===================== */
+
+@page {
+  size: tabloid landscape; /* 17in × 11in */
+  margin: 0.5in;
+}
+
+@media print {
+  html,
+  body {
+    width: 100%;
+    height: auto;
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Keep the whole board on a single landscape page. */
+  .sheet {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    page-break-inside: avoid;
+  }
+
+  .sheet-header {
+    padding-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .progress-strip {
+    margin: 0.6rem 0;
+  }
+
+  /* Scale the map by height so header + map + footer fit one page. */
+  .map-frame {
+    border: 0;
+  }
+
+  #mapCanvas {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 8.9in; /* fits tabloid-landscape height with header + footer */
+    margin: 0 auto;
+  }
+
+  #mapCanvas,
+  .swatch,
+  .progress-strip span,
+  .kpi-number .running {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 720px) {
+  .sheet-header {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .controls {
+    gap: 1rem;
+  }
+  .control-actions {
+    margin-left: 0;
+  }
+}

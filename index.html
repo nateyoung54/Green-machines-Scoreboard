@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Green Machines KPI Scoreboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Screen-only control bar (hidden when printing) -->
+    <div class="controls no-print" id="controls">
+      <div class="control-group">
+        <label for="weekInput">Week of</label>
+        <input id="weekInput" type="date" />
+      </div>
+
+      <div class="control-group">
+        <label for="countInput">Set green count</label>
+        <div class="count-row">
+          <input
+            id="countInput"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            value="0"
+          />
+          <button type="button" id="applyCount">Fill</button>
+        </div>
+      </div>
+
+      <div class="control-group control-actions">
+        <span class="hint">Click a machine on the map to fill it Green / Opportunity</span>
+        <div class="button-row">
+          <button type="button" id="resetBtn" class="ghost">Reset all</button>
+          <button type="button" id="allGreenBtn" class="ghost">All green</button>
+          <button type="button" id="printBtn" class="primary">Print board</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- The printable sheet -->
+    <main class="sheet" id="sheet">
+      <header class="sheet-header">
+        <div class="title-block">
+          <p class="eyebrow">Shop Floor KPI</p>
+          <h1>Green Machines</h1>
+          <p class="week-line" id="weekLine">Week of —</p>
+        </div>
+
+        <div class="kpi-readout">
+          <div class="kpi-number">
+            <span class="running" id="runningCount">0</span>
+            <span class="of">/ <span id="targetCount">28</span></span>
+          </div>
+          <p class="kpi-label">machines green</p>
+          <p class="kpi-percent" id="percentLine">0%</p>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <span class="swatch swatch-green"></span>
+            <span>Green&nbsp;&mdash;&nbsp;running</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-opp"></span>
+            <span>Opportunity</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="progress-strip" aria-hidden="true">
+        <span id="progressFill"></span>
+      </div>
+
+      <section class="map-section">
+        <div class="map-frame">
+          <canvas id="mapCanvas" width="1072" height="661"></canvas>
+        </div>
+      </section>
+
+      <footer class="sheet-footer">
+        <span id="footerLeft">Green Machines weekly scoreboard</span>
+        <span id="footerRight"></span>
+      </footer>
+    </main>
+
+    <script src="map-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
